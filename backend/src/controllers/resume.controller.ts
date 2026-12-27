@@ -36,6 +36,12 @@ export const addResumeController = async (req: AuthRequest, res: Response) => {
         // parsing
         try {
             const text = await extractText(req.file.path, req.file.mimetype);
+            
+            await pool.query("UPDATE resumes SET resume_text = $1 WHERE id = $2", [
+                text,
+                resume.id,
+            ]);
+
             const parsed = await parseResume(text);
 
             await pool.query("UPDATE resumes SET parsed_resume = $1 WHERE id = $2", [

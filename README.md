@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎯 AI Job Buddy
+# AI Job Buddy
 
 **Stop guessing which resume to send.**
 
